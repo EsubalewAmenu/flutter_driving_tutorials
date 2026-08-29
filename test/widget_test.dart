@@ -6,15 +6,18 @@
 // tree, read text, and verify that the values of widget properties are correct.
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_driving_tutorials/main.dart';
 
 void main() {
   testWidgets('shows the Ethiopian driving tutor home screen', (tester) async {
+    SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const DrivingTutorApp());
-
-    expect(find.text('ለመንጃ ፈቃድዎ\nበቀላሉ ይዘጋጁ'), findsOneWidget);
-    expect(find.text('የፈተና ጥያቄዎች'), findsOneWidget);
-    expect(find.text('የትራፊክ ምልክቶች'), findsOneWidget);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Choose your language'), findsOneWidget);
+    expect(find.text('አማርኛ'), findsOneWidget);
+    expect(find.text('English'), findsOneWidget);
   });
 }
