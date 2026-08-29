@@ -112,7 +112,7 @@ class HomeScreen extends StatelessWidget {
                   crossAxisCount: 2,
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
-                  childAspectRatio: .94,
+                  childAspectRatio: .78,
                 ),
                 delegate: SliverChildBuilderDelegate(
                   (context, index) => _SectionCard(
@@ -227,6 +227,8 @@ class _SectionCard extends StatelessWidget {
             const Spacer(),
             Text(
               section.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -236,6 +238,8 @@ class _SectionCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               section.subtitle,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 12, color: Colors.black54),
             ),
           ],
