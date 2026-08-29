@@ -222,13 +222,14 @@ class _Header extends StatelessWidget {
               Container(
                 width: 48,
                 height: 48,
+                padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  color: _green,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(15),
                 ),
-                child: const Icon(
-                  Icons.directions_car_filled,
-                  color: Colors.white,
+                child: Image.asset(
+                  'assets/images/app_logo.png',
+                  fit: BoxFit.contain,
                 ),
               ),
               const Spacer(),
@@ -800,7 +801,11 @@ class AboutScreen extends StatelessWidget {
     body: ListView(
       padding: const EdgeInsets.all(24),
       children: const [
-        Icon(Icons.directions_car_filled, size: 76, color: _green),
+        Image(
+          image: AssetImage('assets/images/app_logo.png'),
+          width: 88,
+          height: 88,
+        ),
         SizedBox(height: 18),
         Text(
           'የመንጃ ፈቃድ አጋዥ',

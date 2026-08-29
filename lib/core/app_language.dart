@@ -54,11 +54,7 @@ class LanguageSelectionScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.language_rounded,
-              size: 82,
-              color: Color(0xFF176B4D),
-            ),
+            Image.asset('assets/images/app_logo.png', width: 104, height: 104),
             const SizedBox(height: 24),
             const Text(
               'Choose your language',
