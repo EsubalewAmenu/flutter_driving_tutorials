@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/app_language.dart';
+import '../../core/ads/ad_banner.dart';
 import 'regulation_data.dart';
 import 'regulation_lesson.dart';
 
@@ -31,6 +32,7 @@ class _RegulationTopicsScreenState extends State<RegulationTopicsScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(info.title)),
+      bottomNavigationBar: const AdBanner(),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
         children: [

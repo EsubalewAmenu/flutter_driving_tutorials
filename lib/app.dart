@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'core/app_language.dart';
+import 'core/ads/ad_banner.dart';
+import 'core/ads/ad_service.dart';
 import 'data/legacy_database.dart';
 import 'features/regulations/regulation_lesson.dart';
 import 'features/regulations/regulation_topics_screen.dart';
@@ -146,6 +148,7 @@ class HomeScreen extends StatelessWidget {
     final language = AppLanguageScope.of(context);
     final items = _sections(language.isAmharic);
     return Scaffold(
+      bottomNavigationBar: const AdBanner(),
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -375,6 +378,7 @@ class _QuizWelcomeScreenState extends State<QuizWelcomeScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('የፈተና ጥያቄዎች')),
+    bottomNavigationBar: const AdBanner(),
     body: ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -518,17 +522,20 @@ class _QuizScreenState extends State<QuizScreen> {
                   child: FilledButton(
                     onPressed: selected == null
                         ? null
-                        : () {
+                        : () async {
                             if (index == questions.length - 1) {
-                              Navigator.pushReplacement(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => ResultScreen(
-                                    score: score,
-                                    total: questions.length,
+                              await AdService.showQuizCompletionAd(() {
+                                if (!context.mounted) return;
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => ResultScreen(
+                                      score: score,
+                                      total: questions.length,
+                                    ),
                                   ),
-                                ),
-                              );
+                                );
+                              });
                             } else {
                               setState(() {
                                 index++;
@@ -635,6 +642,7 @@ class ResultScreen extends StatelessWidget {
     final passed = percent >= 74;
     return Scaffold(
       appBar: AppBar(title: const Text('ውጤት')),
+      bottomNavigationBar: const AdBanner(),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -697,6 +705,7 @@ class SignCategoriesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('የትራፊክ ምልክቶች')),
+    bottomNavigationBar: const AdBanner(),
     body: ListView.separated(
       padding: const EdgeInsets.all(16),
       itemCount: categories.length,

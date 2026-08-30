@@ -1,0 +1,6 @@
+# Copy this file to android/key.properties and use the ORIGINAL Play signing key.
+# An update to com.herma.apps.drivertraining must match the existing app certificate.
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=CHANGE_ME
+storeFile=/absolute/path/to/original-upload-key.jks

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/app_language.dart';
+import '../../core/ads/ad_banner.dart';
 
 const _green = Color(0xFF176B4D);
 
@@ -218,6 +219,7 @@ class _VehiclePartsScreenState extends State<VehiclePartsScreen> {
       return haystack.contains(query.toLowerCase());
     }).toList();
     return Scaffold(
+      bottomNavigationBar: const AdBanner(),
       appBar: AppBar(title: Text(amharic ? 'የመኪና ክፍሎች' : 'Vehicle parts')),
       body: Column(
         children: [
