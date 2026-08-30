@@ -31,7 +31,7 @@ android {
         versionName = flutter.versionName
         manifestPlaceholders["ADMOB_APP_ID"] = providers.environmentVariable("ADMOB_APP_ID")
             .orElse(providers.gradleProperty("ADMOB_APP_ID"))
-            .orElse("ca-app-pub-3940256099942544~3347511713")
+            .orElse("ca-app-pub-8011674951494696~6562224830")
             .get()
     }
 

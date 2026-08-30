@@ -3,11 +3,20 @@
 The application ID remains `com.herma.apps.drivertraining`, so Google Play treats
 this build as an update to the existing application.
 
-## Required private values
+## Signing configuration
 
-1. Copy `android/key.properties.example` to `android/key.properties` and enter
-   the original upload-key details. Never commit that file or the keystore.
-2. Pass the AdMob application ID to Gradle and the ad-unit IDs to Dart:
+`android/key.properties` points to the original keystore outside this repository.
+Both the properties file and keystore must remain private and must never be
+committed. Keep secure backups of the keystore and its credentials.
+
+## AdMob configuration
+
+The production AdMob application, banner and interstitial IDs are configured in
+the Android Gradle file and `lib/core/ads/ad_config.dart`. These IDs are public
+application identifiers, not credentials. Debug builds always override the ad
+unit IDs with Google's official test IDs.
+
+The defaults can still be overridden for a different AdMob account:
 
 ```sh
 ADMOB_APP_ID=ca-app-pub-XXXX~AAAA flutter build appbundle --release \
@@ -16,10 +25,8 @@ ADMOB_APP_ID=ca-app-pub-XXXX~AAAA flutter build appbundle --release \
   --dart-define=ADMOB_INTERSTITIAL_ID=ca-app-pub-XXXX/ZZZZ
 ```
 
-Debug builds always use Google's official test ad units. Release builds disable
-an ad format when its `--dart-define` is omitted. The Gradle AdMob application-ID
-placeholder falls back to Google's test ID, so verify the merged release manifest
-before uploading.
+Without overrides, `flutter build appbundle --release` uses the configured
+production IDs.
 
 ## Play Console checklist
 
