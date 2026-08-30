@@ -70,3 +70,10 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Google Mobile Ads 25.4.0 currently requests WorkManager 2.7.0, which
+    // brings Room 2.2.5 and loses WorkDatabase_Impl's reflective constructor
+    // under R8. Use the current stable WorkManager release instead.
+    implementation("androidx.work:work-runtime:2.11.2")
+}
