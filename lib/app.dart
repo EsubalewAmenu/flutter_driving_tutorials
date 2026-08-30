@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'core/app_language.dart';
 import 'data/legacy_database.dart';
+import 'features/regulations/regulation_lesson.dart';
+import 'features/regulations/regulation_topics_screen.dart';
 import 'features/vehicle_parts/vehicle_parts_screen.dart';
 
 const _green = Color(0xFF176B4D);
@@ -96,8 +98,29 @@ class HomeScreen extends StatelessWidget {
       'causes',
     ),
     _Section(
+      amharic ? 'የመንገድ ደንቦች' : 'Road rules',
+      amharic ? 'ምልክት፣ መገናኛና ማቆሚያ' : 'Signs, junctions and parking',
+      Icons.alt_route,
+      Color(0xFFE2F0F2),
+      'road_rules',
+    ),
+    _Section(
+      amharic ? 'የመንገድ ተጠቃሚዎች' : 'Road users',
+      amharic ? 'እግረኛ፣ ብስክሌትና ሞተርሳይክል' : 'Pedestrians, cycles and motorcycles',
+      Icons.directions_walk,
+      Color(0xFFFFF0D5),
+      'road_users',
+    ),
+    _Section(
+      amharic ? 'ከአደጋ በኋላ' : 'After a collision',
+      amharic ? 'እርዳታና ማሳወቅ' : 'Help and reporting duties',
+      Icons.emergency_outlined,
+      Color(0xFFFBE5DE),
+      'emergencies',
+    ),
+    _Section(
       amharic ? 'የጥፋት እና ቅጣት' : 'Offences and penalties',
-      amharic ? 'ወቅታዊ መረጃ ይዘጋጃል' : 'Current content in review',
+      amharic ? 'ነጥብ፣ ክፍያና ሥልጠና' : 'Points, payment and training',
       Icons.gavel_outlined,
       Color(0xFFF6E7EA),
       'penalties',
@@ -161,6 +184,21 @@ class HomeScreen extends StatelessWidget {
       'quiz' => const QuizWelcomeScreen(),
       'signs' => const SignCategoriesScreen(),
       'parts' => const VehiclePartsScreen(),
+      'causes' => const RegulationTopicsScreen(
+        category: RegulationCategory.crashPrevention,
+      ),
+      'road_rules' => const RegulationTopicsScreen(
+        category: RegulationCategory.roadRules,
+      ),
+      'road_users' => const RegulationTopicsScreen(
+        category: RegulationCategory.roadUsers,
+      ),
+      'emergencies' => const RegulationTopicsScreen(
+        category: RegulationCategory.emergencies,
+      ),
+      'penalties' => const RegulationTopicsScreen(
+        category: RegulationCategory.enforcement,
+      ),
       _ => UpdatingContentScreen(title: section.title, icon: section.icon),
     };
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
