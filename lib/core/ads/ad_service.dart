@@ -9,12 +9,43 @@ import 'ad_config.dart';
 class AdService {
   AdService._();
 
+  static const _firstLaunchKey = 'first_app_launch_at_ms';
+  static const _adFreePeriod = Duration(hours: 24);
+
   static InterstitialAd? _quizInterstitial;
   static bool _initialized = false;
+  static bool _adsAllowed = false;
+
+  static bool get canShowAds => _adsAllowed;
+
+  @visibleForTesting
+  static bool isAdFreePeriodElapsed(DateTime firstLaunch, DateTime now) {
+    return !now.isBefore(firstLaunch.add(_adFreePeriod));
+  }
+
+  static Future<bool> _updateAdEligibility() async {
+    final preferences = await SharedPreferences.getInstance();
+    final now = DateTime.now();
+    final storedFirstLaunch = preferences.getInt(_firstLaunchKey);
+
+    if (storedFirstLaunch == null) {
+      await preferences.setInt(_firstLaunchKey, now.millisecondsSinceEpoch);
+      _adsAllowed = false;
+      return false;
+    }
+
+    final firstLaunch = DateTime.fromMillisecondsSinceEpoch(storedFirstLaunch);
+    _adsAllowed = isAdFreePeriodElapsed(firstLaunch, now);
+    return _adsAllowed;
+  }
 
   static Future<void> initialize() async {
     if (kIsWeb || _initialized) return;
     try {
+      // New and upgrading users receive a quiet first-day experience. AdMob
+      // and its consent flow are not initialized until the period has elapsed.
+      if (!await _updateAdEligibility()) return;
+
       final consent = ConsentInformation.instance;
       final update = Completer<void>();
       consent.requestConsentInfoUpdate(
@@ -36,7 +67,8 @@ class AdService {
   }
 
   static void loadQuizInterstitial() {
-    if (!_initialized ||
+    if (!canShowAds ||
+        !_initialized ||
         !AdConfig.interstitialEnabled ||
         _quizInterstitial != null) {
       return;
@@ -55,6 +87,11 @@ class AdService {
   }
 
   static Future<void> showQuizCompletionAd(VoidCallback onComplete) async {
+    if (!canShowAds) {
+      onComplete();
+      return;
+    }
+
     final preferences = await SharedPreferences.getInstance();
     final completions = (preferences.getInt('quiz_completions') ?? 0) + 1;
     await preferences.setInt('quiz_completions', completions);

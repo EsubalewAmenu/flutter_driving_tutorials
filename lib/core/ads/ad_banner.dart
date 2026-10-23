@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_config.dart';
+import 'ad_service.dart';
 
 class AdBanner extends StatefulWidget {
   const AdBanner({super.key});
@@ -21,7 +22,12 @@ class _AdBannerState extends State<AdBanner> {
   }
 
   Future<void> _load() async {
-    if (_loading || _ad != null || !AdConfig.bannerEnabled) return;
+    if (_loading ||
+        _ad != null ||
+        !AdService.canShowAds ||
+        !AdConfig.bannerEnabled) {
+      return;
+    }
     _loading = true;
     final width = MediaQuery.sizeOf(context).width.truncate();
     final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);

@@ -28,6 +28,22 @@ ADMOB_APP_ID=ca-app-pub-XXXX~AAAA flutter build appbundle --release \
 Without overrides, `flutter build appbundle --release` uses the configured
 production IDs.
 
+New installs and users upgrading to this release do not see ads during the
+first 24 hours after their first launch of this version.
+
+## Obfuscated release and symbols
+
+Build the Play bundle with a retained Dart symbol map:
+
+```sh
+flutter build appbundle --release --obfuscate \
+  --split-debug-info=build/symbols/android
+```
+
+Upload `build/app/outputs/bundle/release/app-release.aab` to Play Console. Keep
+`build/symbols/android` private and archive it with the corresponding AAB. These
+files are required to decode obfuscated Dart stack traces from this exact build.
+
 ## Play Console checklist
 
 - Confirm the new version code is higher than the version currently in Play.
